@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Love Letter ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Petit+Formal+Script&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --theme-color: #e75480;
+      --font-color: #333;
+      --envelope-bg: #fff0f5;
+      --envelope-border: #b47a8c;
+      --seal-color: #c91c53;
+      --paper-color: #fffef9;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #ffe6e6, #fff0f5, #ffd6e8);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Dancing Script', cursive;
+      color: var(--font-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Envelope container with hover effects */
+    .envelope-wrapper {
+      position: relative;
+      z-index: 10;
+      transition: transform 0.3s ease;
+    }
+    
+    .envelope-wrapper:hover {
+      transform: translateY(-10px);
+    }
+    
+    .envelope {
+      width: 400px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+      transition: filter 0.3s ease;
+    }
+    
+    .envelope:hover {
+      filter: drop-shadow(0 15px 30px rgba(231, 84, 128, 0.4));
+    }
+    
+    /* Envelope flap with opening animation */
+    .envelope-flap {
+      width: 0; 
+      height: 0; 
+      border-left: 200px solid transparent;
+      border-right: 200px solid transparent;
+      border-top: 120px solid var(--envelope-border);
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top center;
+      transition: transform 0.6s ease, border-top-color 0.3s ease;
+      z-index: 3;
+    }
+    
+    .envelope-flap::before {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 110px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+      top: -110px;
+      left: -190px;
+      pointer-events: none;
+    }
+    
+    .envelope.opening .envelope-flap {
+      transform: rotateX(180deg);
+      transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    /* Envelope body with texture */
+    .envelope-body {
+      background: var(--envelope-bg);
+      border: 6px solid var(--envelope-border);
+      border-radius: 0 0 25px 25px;
+      padding: 50px 35px 60px 35px;
+      box-shadow: 
+        inset 0 5px 15px rgba(0,0,0,0.1),
+        0 8px 20px rgba(0,0,0,0.15);
+      position: relative;
+      text-align: center;
+      background-image: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(255,255,255,0.3) 10px,
+          rgba(255,255,255,0.3) 11px
+        );
+    }
+    
+    /* Decorative corners */
+    .envelope-body::before,
+    .envelope-body::after {
+      content: '❤';
+      position: absolute;
+      font-size: 1.2em;
+      color: var(--seal-color);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .envelope-body::before {
+      top: 15px;
+      left: 20px;
+    }
+    
+    .envelope-body::after {
+      top: 15px;
+      right: 20px;
+    }
+    
+    /* Animated heart seal */
+    .heart-seal {
+      width: 70px;
+      height: 70px;
+      background-color: var(--seal-color);
+      position: relative;
+      transform: rotate(-45deg);
+      margin: 0 auto 20px auto;
+      box-shadow: 0 4px 10px rgba(201, 28, 83, 0.5);
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+    
+    .heart-seal::before,
+    .heart-seal::after {
+      content: '';
+      width: 70px;
+      height: 70px;
+      background-color: var(--seal-color);
+      border-radius: 50%;
+      position: absolute;
+    }
+    
+    .heart-seal::before {
+      top: -35px;
+      left: 0;
+    }
+    
+    .heart-seal::after {
+      left: 35px;
+      top: 0;
+    }
+    
+    @keyframes heartBeat {
+      0%, 100% { transform: rotate(-45deg) scale(1); }
+      25% { transform: rotate(-45deg) scale(1.1); }
+      50% { transform: rotate(-45deg) scale(1); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    /* Click me text with glow effect */
+    .click-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5em;
+      color: var(--theme-color);
+      user-select: none;
+      text-shadow: 
+        0 0 10px rgba(231, 84, 128, 0.5),
+        0 0 20px rgba(231, 84, 128, 0.3);
+      animation: glow 2s ease-in-out infinite;
+    }
+    
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 10px rgba(231, 84, 128, 0.5); }
+      50% { text-shadow: 0 0 25px rgba(231, 84, 128, 0.8), 0 0 35px rgba(231, 84, 128, 0.5); }
+    }
+    
+    /* Instruction text */
+    .instruction {
+      margin-top: 30px;
+      font-size: 1.2em;
+      color: var(--theme-color);
+      opacity: 0;
+      animation: fadeInOut 3s ease-in-out infinite;
+    }
+    
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.7; }
+    }
+    
+    /* Letter paper with realistic styling */
+    .letter-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0) rotate(0deg);
+      z-index: 20;
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    .letter-container.show {
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    
+    .letter {
+      background: var(--paper-color);
+      background-image: 
+        repeating-linear-gradient(
+          transparent,
+          transparent 31px,
+          rgba(200, 200, 200, 0.3) 31px,
+          rgba(200, 200, 200, 0.3) 32px
+        );
+      padding: 50px 50px;
+      border-radius: 10px;
+      box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 1px rgba(0,0,0,0.1);
+      max-width: 700px;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      border: 1px solid #e0ddd5;
+    }
+    
+    /* Decorative header */
+    .letter-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--theme-color);
+    }
+    
+    .letter-header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      color: var(--seal-color);
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .letter-date {
+      font-family: 'Petit Formal Script', cursive;
+      font-size: 1.2em;
+      color: #666;
+    }
+    
+    /* Letter text with typewriter effect */
+    .letter-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4em;
+      line-height: 2em;
+      color: var(--font-color);
+      text-align: left;
+      white-space: pre-wrap;
+      min-height: 100px;
+    }
+    
+    .letter-text::first-letter {
+      font-size: 2em;
+      color: var(--seal-color);
+      font-weight: bold;
+    }
+    
+    /* Signature */
+    .letter-signature {
+      margin-top: 40px;
+      text-align: right;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2em;
+      color: var(--seal-color);
+    }
+    
+    /* Close button */
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 40px;
+      height: 40px;
+      background: var(--seal-color);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.5em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .close-btn:hover {
+      background: #a01540;
+      transform: rotate(90deg) scale(1.1);
+    }
+    
+    /* Music toggle button */
+    .music-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--theme-color);
+      border: 3px solid white;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.5em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(231, 84, 128, 0.4);
+    }
+    
+    .music-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(231, 84, 128, 0.6);
+    }
+    
+    .music-btn.playing {
+      animation: spin 3s linear infinite;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Footer */
+    footer {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 15;
+    }
+    
+    footer a {
+      background: linear-gradient(135deg, var(--theme-color), var(--seal-color));
+      color: white;
+      font-weight: bold;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3em;
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(231, 84, 128, 0.4);
+      display: inline-block;
+    }
+    
+    footer a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(231, 84, 128, 0.6);
+    }
+    
+    /* Hearts container */
+    .hearts-container {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .heart, .tiny-heart {
+      position: absolute;
+      background-color: transparent;
+      background-image: url('data:image/svg+xml;utf8,<svg fill="%23e75480" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3 9.24 3 10.91 3.81 12 5.09 13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      pointer-events: none;
+    }
+    
+    .heart {
+      animation: float linear infinite, rotateHeart linear infinite;
+    }
+    
+    @keyframes float {
+      0% { transform: translate(0, 0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)); opacity: 0; }
+    }
+    
+    @keyframes rotateHeart {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .tiny-heart {
+      animation: tinyFloat 1s ease-out forwards;
+    }
+    
+    @keyframes tinyFloat {
+      0% { transform: translateY(0) scale(1.2); opacity: 1; }
+      50% { transform: translateY(-30px) scale(1); opacity: 1; }
+      100% { transform: translateY(-60px) scale(0.3); opacity: 0; }
+    }
+    
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleAnimation 1s ease-out forwards;
+    }
+    
+    @keyframes sparkleAnimation {
+      0% { transform: scale(0); opacity: 1; }
+      50% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+    
+    /* Loading indicator */
+    .typing-indicator {
+      display: inline-block;
+      animation: blink 1.4s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .envelope {
+        width: 320px;
+      }
+      
+      .envelope-flap {
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-top: 100px solid var(--envelope-border);
+      }
+      
+      .letter {
+        padding: 40px 30px;
+        max-width: 90vw;
+      }
+      
+      .letter-header h1 {
+        font-size: 2.2em;
+      }
+      
+      .letter-text {
+        font-size: 1.2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="hearts-container" id="heartsContainer"></div>
+  
+  <!-- Music toggle button -->
+  <button class="music-btn" id="musicBtn" title="Toggle music">🎵</button>
+  
+  <!-- Envelope -->
+  <div class="envelope-wrapper">
+    <div class="envelope" id="envelope" title="Click to open the letter">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <div class="heart-seal"></div>
+        <div class="click-text">Open Me ❤️</div>
+        <div class="instruction">✨ Click the envelope ✨</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Letter -->
+  <div class="letter-container" id="letterContainer">
+    <div class="letter">
+      <button class="close-btn" id="closeBtn" title="Close letter">×</button>
+
+      <div class="letter-text" id="letterText"></div>
+
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer>
+    <a href="#" id="loveBtn">❤️ Love ❤️</a>
+  </footer>
+
+  <script>
+    const letterContent = `My love, I just want to say that you're the best part of my life. You always care about others, specially your "ParEntS". Even after having financial problems, you never give up. I will always help and support everything you do in life. I want you to never cry and just be happy. I will never leave you no matter what happens, even if you feel like I'm giving up, because I will always choose to stay. You're my everything. I will do everything and anything for you.
+
+We just have to endure a little more since we're graduating (I hope I do too). Just a little more, and we will have our own life after we fix everything. I will always help you. I will never leave your side. I hope I can make you happy even though I can't fully show what I really feel because I'm not used to it. I've lived my whole life suppressing my feelings and keeping everything inside me, but I'm trying my best to deserve someone as precious as you.
+
+Thank you for everything. I love you. Happy Valentine's Day, my love.`;
+
+    const letterText = document.getElementById("letterText");
+    const letterContainer = document.getElementById("letterContainer");
+    const envelope = document.getElementById("envelope");
+    const heartsContainer = document.getElementById("heartsContainer");
+    const closeBtn = document.getElementById("closeBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const loveBtn = document.getElementById("loveBtn");
+    
+    let isPlaying = false;
+    let typingIndex = 0;
+    
+    // Open envelope animation
+    envelope.addEventListener("click", () => {
+      envelope.classList.add("opening");
+      
+      // Create sparkle effect
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => createSparkle(envelope), i * 50);
+      }
+      
+      setTimeout(() => {
+        envelope.parentElement.style.display = "none";
+        letterContainer.classList.add("show");
+        typeWriter();
+      }, 1000);
+    });
+    
+    // Close letter
+    closeBtn.addEventListener("click", () => {
+      letterContainer.classList.remove("show");
+      setTimeout(() => {
+        envelope.parentElement.style.display = "block";
+        envelope.classList.remove("opening");
+        letterText.innerHTML = "";
+        typingIndex = 0;
+      }, 800);
+    });
+    
+    // Typewriter effect
+    function typeWriter() {
+      if (typingIndex < letterContent.length) {
+        letterText.innerHTML += letterContent.charAt(typingIndex);
+        typingIndex++;
+        
+        // Random typing speed for more natural effect
+        const speed = Math.random() * 50 + 30;
+        setTimeout(typeWriter, speed);
+      }
+    }
+    
+    // Create sparkle effect
+    function createSparkle(element) {
+      const rect = element.getBoundingClientRect();
+      const sparkle = document.createElement("div");
+      sparkle.classList.add("sparkle");
+      sparkle.style.left = (rect.left + Math.random() * rect.width) + "px";
+      sparkle.style.top = (rect.top + Math.random() * rect.height) + "px";
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    }
+    
+    // Floating hearts background
+    const numberOfHearts = 40;
+    for (let i = 0; i < numberOfHearts; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      const size = Math.random() * 30 + 15;
+      heart.style.width = size + "px";
+      heart.style.height = size + "px";
+
+      const startX = Math.random() * window.innerWidth;
+      const startY = Math.random() * window.innerHeight;
+      heart.style.left = startX + "px";
+      heart.style.top = startY + "px";
+
+      const duration = 8 + Math.random() * 10;
+      heart.style.animationDuration = duration + "s, " + (duration * 0.8) + "s";
+      
+      const offsetX = (Math.random() - 0.5) * 300 + "px";
+      const offsetY = -(Math.random() * window.innerHeight + 100) + "px";
+      heart.style.setProperty('--x', offsetX);
+      heart.style.setProperty('--y', offsetY);
+
+      const delay = Math.random() * 5;
+      heart.style.animationDelay = delay + "s";
+
+      heartsContainer.appendChild(heart);
+    }
+    
+    // Tiny hearts on mouse move over letter
+    letterContainer.addEventListener("mousemove", (e) => {
+      if (Math.random() > 0.7) { // Only create hearts 30% of the time
+        const heart = document.createElement("div");
+        heart.classList.add("tiny-heart");
+
+        const size = Math.random() * 15 + 8;
+        heart.style.width = size + "px";
+        heart.style.height = size + "px";
+        heart.style.left = e.pageX + "px";
+        heart.style.top = e.pageY + "px";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      }
+    });
+    
+    // Music toggle (placeholder - add your own audio file)
+    musicBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        musicBtn.classList.add("playing");
+        musicBtn.innerHTML = "🎶";
+        // Add your audio.play() here
+      } else {
+        musicBtn.classList.remove("playing");
+        musicBtn.innerHTML = "🎵";
+        // Add your audio.pause() here
+      }
+    });
+    
+    // Love button sparkle effect
+    loveBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const rect = loveBtn.getBoundingClientRect();
+          const sparkle = document.createElement("div");
+          sparkle.classList.add("sparkle");
+          sparkle.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 100) + "px";
+          sparkle.style.top = (rect.top + rect.height / 2 + (Math.random() - 0.5) * 100) + "px";
+          sparkle.style.background = ["#e75480", "#c91c53", "#ff69b4", "#ffb6c1"][Math.floor(Math.random() * 4)];
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 1000);
+        }, i * 30);
+      }
+    });
+    
+    // Easter egg: shake effect on clicking heart seal multiple times
+    let clickCount = 0;
+    const heartSeal = document.querySelector(".heart-seal");
+    heartSeal.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clickCount++;
+      if (clickCount >= 5) {
+        document.body.style.animation = "shake 0.5s";
+        setTimeout(() => {
+          document.body.style.animation = "";
+          clickCount = 0;
+        }, 500);
+      }
+    });
+    
+    // Shake animation for easter egg
+    const style = document.createElement("style");
+    style.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
